@@ -102,6 +102,7 @@ npm test        # or: node test/run.js
 ## Demo
 
 - Settlement page: <https://jonesc2321601.github.io/skewwatch/>
+- 32-second demo: <https://jonesc2321601.github.io/skewwatch/demo.mp4>
 - Replay the committed run offline: `node src/cli.js --replay demo/settlement.json`
 
 ## What is new since 2026-12-01
