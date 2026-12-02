@@ -14,13 +14,13 @@ $ skewwatch EKpQ…zcjm EPjF…Dt1v DezX…B263 --ticks 3
 | EPjF…Dt1v | $1.0049 | -0.03 | +0.00 | +1.00 | +0.03 | skip | mint authority can still print supply |
 ```
 
-Everything above came from one live run — the USDC row is skipped because its mint authority is live on chain, which is exactly the kind of thing a chart cannot tell you.
+Everything above came from one live run. USDC is skipped because its mint authority is still live on chain; a price chart will not show you that.
 
 ## Why paper
 
-A trading demo that claims profit is worthless: anyone can curve-fit a backtest. This repo makes the opposite bet — it shows the decision, the cost, and the doubt:
+A trading demo that claims profit proves nothing, because a backtest can be curve-fit to any answer. This one prints the decision, the cost, and the gaps:
 
-- **costs are charged, not assumed away**: 30 bps fee per side plus slippage that grows with our ticket against the pool's depth;
+- **costs are actually charged**: 30 bps fee per side plus slippage that grows with the ticket against the pool's depth;
 - **missing data is labelled**: a signal with no number behind it scores neutral and is listed under "What was not measured", never silently zero;
 - **the method is printed on the sheet**, so the reader can recompute the score.
 
@@ -70,7 +70,7 @@ The chain is asked one question per mint, once per run, through `getAccountInfo`
 | fact | why it changes a trading decision |
 | --- | --- |
 | `decimals`, `supply` | so the price we act on matches the unit we size in |
-| `mintAuthority` | a live mint authority can print supply against us between two ticks — the trade is vetoed, not down-weighted |
+| `mintAuthority` | a live mint authority can print supply against us between two ticks, so the trade is vetoed instead of down-weighted |
 | `freezeAuthority` | reported, and named in the sheet when present |
 
 A public RPC is allowed to fail; that comes back as `missing`, and the sheet says so instead of inventing a number.
@@ -87,7 +87,7 @@ vetoes     = no pool · book < $50k · 24h volume < $5k · mint authority live �
 
 - `flow = (buys − sells) / (buys + sells)` over the last hour, summed across pools.
 - `momentum` blends `h1 / h6 / h24` price change (0.5 / 0.3 / 0.2) and treats a 1.5% blended move as one full unit.
-- **turnover is printed, never scored.** Low turnover is normal, and letting depth or turnover add direction would bias every token long — the first version did exactly that and made everything look bullish.
+- **turnover is printed and never scored.** Low turnover is normal, and letting depth or turnover add direction biases every token long. The first version did that, and every name came out bullish.
 - Equal weight across active names; a 1% dead band stops the book from churning $3 tickets when fees move equity.
 - `slippage = 4 bps + 35% × (trade ÷ depth)`, capped at 80 bps; cost leaves cash immediately, so the equity curve already includes it.
 
@@ -111,6 +111,6 @@ Everything: the repo was created on 2026-12-02 for the Long Tail hackathon's Tra
 
 ## Attribution
 
-Onchain pool data by [CoinGecko](https://www.coingecko.com/en/api) — displayed with attribution as their guide requires. Mint data read from a Solana RPC.
+Onchain pool data by [CoinGecko](https://www.coingecko.com/en/api), displayed with attribution as their guide requires. Mint data read from a Solana RPC.
 
 MIT licensed.
