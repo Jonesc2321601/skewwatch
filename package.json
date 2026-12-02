@@ -1,0 +1,18 @@
+{
+  "name": "skewwatch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Paper-trade Solana onchain flow: read Coingecko pool data, score the order-flow skew, settle a daily sheet.",
+  "type": "module",
+  "bin": {
+    "skewwatch": "./src/cli.js"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "test": "node test/run.js"
+  },
+  "license": "MIT"
+}

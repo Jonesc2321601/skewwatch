@@ -1,0 +1,245 @@
+{
+  "window": {
+    "ticks": 2,
+    "startedAt": "2026-12-02T11:55:42.940Z",
+    "finishedAt": "2026-12-02T11:55:47.876Z",
+    "notional": 1000,
+    "feeBps": 30,
+    "maxSlippageBps": 80
+  },
+  "totals": {
+    "startEquity": 1000,
+    "equity": 996.52,
+    "returnPct": -0.3484,
+    "trades": 1,
+    "costPaid": 3.4835,
+    "openPositions": 1,
+    "marks": 2
+  },
+  "signals": [
+    {
+      "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "score": 0.2704,
+      "direction": 0.2704,
+      "confidence": 1,
+      "action": "long",
+      "vetoes": [],
+      "measured": 4,
+      "parts": {
+        "flow": {
+          "value": 0.1532,
+          "note": "271 buys vs 199 sells in the last hour",
+          "measured": true
+        },
+        "momentum": {
+          "value": 0.4616,
+          "note": "+0.75% blended move",
+          "measured": true
+        },
+        "turnover": {
+          "value": 0.0646,
+          "note": "0.06× the pool traded in 24h",
+          "measured": true
+        },
+        "depth": {
+          "value": 1,
+          "note": "$4,192,404 booked, 4192× our size",
+          "measured": true
+        }
+      }
+    },
+    {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "score": 0.0289,
+      "direction": 0.0289,
+      "confidence": 1,
+      "action": "skip",
+      "vetoes": [
+        "mint authority can still print supply"
+      ],
+      "measured": 4,
+      "parts": {
+        "flow": {
+          "value": -0.0402,
+          "note": "1170 buys vs 1268 sells in the last hour",
+          "measured": true
+        },
+        "momentum": {
+          "value": 0.1417,
+          "note": "+0.21% blended move",
+          "measured": true
+        },
+        "turnover": {
+          "value": 0.0011,
+          "note": "0.00× the pool traded in 24h",
+          "measured": true
+        },
+        "depth": {
+          "value": 1,
+          "note": "$73,908,101,612 booked, 73908102× our size",
+          "measured": true
+        }
+      }
+    },
+    {
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "score": 0.0575,
+      "direction": 0.0575,
+      "confidence": 1,
+      "action": "flat",
+      "vetoes": [],
+      "measured": 4,
+      "parts": {
+        "flow": {
+          "value": -0.2563,
+          "note": "354 buys vs 598 sells in the last hour",
+          "measured": true
+        },
+        "momentum": {
+          "value": 0.5694,
+          "note": "+0.97% blended move",
+          "measured": true
+        },
+        "turnover": {
+          "value": 1,
+          "note": "9.63× the pool traded in 24h",
+          "measured": true
+        },
+        "depth": {
+          "value": 1,
+          "note": "$673,950 booked, 674× our size",
+          "measured": true
+        }
+      }
+    }
+  ],
+  "frames": [
+    {
+      "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "at": "2026-12-02T11:55:43.419Z",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm/pools?page=1",
+      "pools": 20,
+      "price_usd": 0.1383411973,
+      "change_h1": 1.66,
+      "change_h6": 0.31,
+      "change_h24": -0.87,
+      "liquidity_usd": 4192404.2858999996,
+      "deepest_pool_usd": 4000841.4907,
+      "volume_h24": 271045.5964400297,
+      "buys_h1": 271,
+      "sells_h1": 199,
+      "oldest_pool_hours": 26583.761138888887,
+      "newest_pool_hours": 0.6500277777777778
+    },
+    {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "at": "2026-12-02T11:55:43.420Z",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/pools?page=1",
+      "pools": 20,
+      "price_usd": 1.0049244818,
+      "change_h1": 0,
+      "change_h6": 0.7,
+      "change_h24": 0.02,
+      "liquidity_usd": 73908101611.65259,
+      "deepest_pool_usd": 9943586297.1425,
+      "volume_h24": 83605501.68020797,
+      "buys_h1": 1170,
+      "sells_h1": 1268,
+      "oldest_pool_hours": 5171.927328611111,
+      "newest_pool_hours": 9.465939722222222
+    },
+    {
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "at": "2026-12-02T11:55:43.420Z",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/pools?page=1",
+      "pools": 20,
+      "price_usd": 0.000002177705965,
+      "change_h1": 1.2,
+      "change_h6": 1.72,
+      "change_h24": -0.73,
+      "liquidity_usd": 673949.6765000001,
+      "deepest_pool_usd": 217796.3789,
+      "volume_h24": 6487025.198241392,
+      "buys_h1": 354,
+      "sells_h1": 598,
+      "oldest_pool_hours": 29901.377818333334,
+      "newest_pool_hours": 6.998929444444444
+    },
+    {
+      "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "at": "2026-12-02T11:55:47.392Z",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm/pools?page=1",
+      "pools": 20,
+      "price_usd": 0.1383411973,
+      "change_h1": 1.66,
+      "change_h6": 0.31,
+      "change_h24": -0.87,
+      "liquidity_usd": 4192404.2858999996,
+      "deepest_pool_usd": 4000841.4907,
+      "volume_h24": 271045.5964400297,
+      "buys_h1": 271,
+      "sells_h1": 199,
+      "oldest_pool_hours": 26583.762174166666,
+      "newest_pool_hours": 0.6510630555555555
+    },
+    {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "at": "2026-12-02T11:55:47.393Z",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/pools?page=1",
+      "pools": 20,
+      "price_usd": 1.0049244818,
+      "change_h1": 0,
+      "change_h6": 0.7,
+      "change_h24": 0.02,
+      "liquidity_usd": 73908101611.65259,
+      "deepest_pool_usd": 9943586297.1425,
+      "volume_h24": 83605501.68020797,
+      "buys_h1": 1170,
+      "sells_h1": 1268,
+      "oldest_pool_hours": 5171.928298888889,
+      "newest_pool_hours": 9.46691
+    },
+    {
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "at": "2026-12-02T11:55:47.393Z",
+      "endpoint": "https://api.geckoterminal.com/api/v2/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/pools?page=1",
+      "pools": 20,
+      "price_usd": 0.000002177705965,
+      "change_h1": 1.2,
+      "change_h6": 1.72,
+      "change_h24": -0.73,
+      "liquidity_usd": 673949.6765000001,
+      "deepest_pool_usd": 217796.3789,
+      "volume_h24": 6487025.198241392,
+      "buys_h1": 354,
+      "sells_h1": 598,
+      "oldest_pool_hours": 29901.378829444446,
+      "newest_pool_hours": 6.999940555555556
+    }
+  ],
+  "trades": [
+    {
+      "at": "2026-12-02T11:55:44.391Z",
+      "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "side": "buy",
+      "notional": 1000,
+      "price": 0.1383411973,
+      "feeBps": 30,
+      "slippageBps": 4.83,
+      "cost": 3.4835,
+      "reason": "long"
+    }
+  ],
+  "marks": [
+    {
+      "at": "2026-12-02T11:55:44.391Z",
+      "equity": 996.5165,
+      "exposure": 1000
+    },
+    {
+      "at": "2026-12-02T11:55:47.876Z",
+      "equity": 996.5165,
+      "exposure": 1000
+    }
+  ]
+}

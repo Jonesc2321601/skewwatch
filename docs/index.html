@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>skewwatch — paper-trade Solana order flow</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --ink: #e9eef7;
+    --dim: #8b97ab;
+    --line: #1e2634;
+    --card: #111722;
+    --bg: #080b12;
+    --up: #46d39a;
+    --down: #ff6b6b;
+    --accent: #7aa2ff;
+  }
+  body {
+    margin: 0;
+    background: radial-gradient(1100px 500px at 15% -10%, #14203300, #080b12), var(--bg);
+    color: var(--ink);
+    font: 15px/1.55 ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: 44px 56px 56px;
+  }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.4px; }
+  h1 span { color: var(--accent); }
+  .tag { color: var(--dim); margin: 0 0 22px; max-width: 780px; }
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 22px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .kpi b { display: block; font: 600 22px/1.2 ui-monospace, "SF Mono", Menlo, monospace; }
+  .kpi small { color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; }
+  .neg { color: var(--down); }
+  .pos { color: var(--up); }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  th { color: var(--dim); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; }
+  td.num { font-family: ui-monospace, Menlo, monospace; }
+  tr:last-child td { border-bottom: 0; }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+  .long { background: #0f3b2a; color: var(--up); }
+  .flat { background: #1b2230; color: var(--dim); }
+  .skip { background: #3a1420; color: var(--down); }
+  .cols { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; margin-top: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--dim); margin: 0 0 10px; }
+  pre { margin: 0; font: 12.5px/1.6 ui-monospace, Menlo, monospace; color: #cfe0ff; white-space: pre-wrap; }
+  ul { margin: 0; padding-left: 18px; color: #c7d2e3; }
+  li + li { margin-top: 6px; }
+  footer { margin-top: 20px; color: var(--dim); font-size: 12.5px; display: flex; gap: 18px; }
+  footer a { color: var(--accent); text-decoration: none; }
+  .note { color: var(--dim); font-size: 12.5px; margin: 8px 2px 0; }
+</style>
+</head>
+<body>
+  <h1>skew<span>watch</span></h1>
+  <p class="tag">Read Solana pool flow from the Coingecko API, score it, and settle a <b>paper</b> book you can argue with.
+  Real numbers below come from one live run at 2026-12-02T11:57Z: three mints, two frames each, one trade.</p>
+
+  <div class="kpis">
+    <div class="kpi"><small>equity</small><b>$1,000 → $996.52</b></div>
+    <div class="kpi"><small>return</small><b class="neg">−0.348%</b></div>
+    <div class="kpi"><small>trades</small><b>1</b></div>
+    <div class="kpi"><small>cost paid</small><b>$3.48</b></div>
+    <div class="kpi"><small>open positions</small><b>1</b></div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>mint</th><th>price</th><th>1h flow</th><th>turnover</th><th>depth</th><th>score</th><th>action</th><th>why</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">EKpQ…zcjm <span style="color:#8b97ab">WIF</span></td><td class="num">$0.13834</td><td class="num pos">+0.17</td><td class="num">+0.06</td><td class="num">+1.00</td><td class="num pos">+0.27</td><td><span class="badge long">long</span></td><td>271 buys vs 191 sells in the last hour</td></tr>
+      <tr><td class="num">EPjF…Dt1v <span style="color:#8b97ab">USDC</span></td><td class="num">$1.0049</td><td class="num">−0.03</td><td class="num">+0.00</td><td class="num">+1.00</td><td class="num">+0.03</td><td><span class="badge skip">skip</span></td><td>mint authority can still print supply</td></tr>
+      <tr><td class="num">DezX…B263 <span style="color:#8b97ab">BONK</span></td><td class="num">$0.00000218</td><td class="num neg">−0.25</td><td class="num">+1.00</td><td class="num">+1.00</td><td class="num">+0.06</td><td><span class="badge flat">flat</span></td><td>sells outweigh buys, but not enough to pay the fee</td></tr>
+    </tbody>
+  </table>
+  <p class="note">The USDC row is the interesting one: a chart says "stable, fine to trade". The chain says the mint authority is live, so the rules refuse it. That is a fact no price feed can give you.</p>
+
+  <div class="cols">
+    <div class="card">
+      <h2>How the score is made</h2>
+      <pre>direction  = 0.62 × flow + 0.38 × momentum      # each squashed to [-1, 1]
+confidence = tanh(liquidity ÷ (40 × notional))   # 0 → 1
+score      = direction × confidence
+action     = long ≥ 0.22 · short ≤ −0.22 · else flat
+
+vetoes     = no pool · book &lt; $50k · 24h volume &lt; $5k
+             · mint authority live · zero decimals
+cost       = 30 bps fee + (4 bps + 35% × trade÷depth) slippage</pre>
+    </div>
+    <div class="card">
+      <h2>What it refuses to do</h2>
+      <ul>
+        <li>No order, no signature, no wallet: <b>paper only</b>.</li>
+        <li>Missing data is scored neutral and named under "What was not measured" — never filled with zero.</li>
+        <li>Turnover and depth are printed but never add direction: an early version let them, and every token looked bullish.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <a href="https://github.com/Jonesc2321601/skewwatch">github.com/Jonesc2321601/skewwatch</a>
+    <span>onchain data: CoinGecko · mint data: Solana RPC</span>
+    <span>MIT</span>
+  </footer>
+</body>
+</html>
